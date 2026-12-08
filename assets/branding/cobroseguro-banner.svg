@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="CobroSeguro — Tus cobros, estés donde estés.">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#065F46"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="20" fill="url(#bgGrad)"/>
+  <g transform="translate(64, 52)">
+    <path d="M68 8 L124 30 V74 C124 106 99 128 68 138 C37 128 12 106 12 74 V30 Z" fill="url(#accentGrad)" opacity="0.18" stroke="#34D399" stroke-width="3"/>
+    <path d="M44 74 L60 90 L94 52" fill="none" stroke="#34D399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="224" y="106" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#F8FAFC">CobroSeguro</text>
+  <text x="226" y="148" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#6EE7B7">Tus cobros, estés donde estés.</text>
+  <text x="226" y="186" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#CBD5E1">Avisos instantáneos y locución por voz para pequeños comercios en el Perú · Android + Supabase + FCM</text>
+</svg>

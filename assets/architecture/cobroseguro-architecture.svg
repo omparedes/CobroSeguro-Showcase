@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340" role="img" aria-label="Arquitectura Conceptual CobroSeguro">
+  <rect width="980" height="340" rx="16" fill="#0F172A"/>
+  <text x="490" y="34" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">Arquitectura Conceptual de Alto Nivel — CobroSeguro</text>
+
+  <!-- Owner -->
+  <rect x="28" y="64" width="210" height="236" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+  <text x="133" y="92" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#38BDF8">Android Propietario</text>
+  <rect x="44" y="108" width="178" height="38" rx="8" fill="#0F172A" stroke="#475569"/>
+  <text x="133" y="132" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="12" fill="#E2E8F0">Notificación Yape</text>
+  <rect x="44" y="158" width="178" height="42" rx="8" fill="#0F172A" stroke="#10B981"/>
+  <text x="133" y="177" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="12" fill="#6EE7B7">Captura Autorizada</text>
+  <text x="133" y="192" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="10" fill="#94A3B8">Sin texto bruto ni PII</text>
+  <rect x="44" y="212" width="178" height="36" rx="8" fill="#0F172A" stroke="#475569"/>
+  <text x="133" y="234" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="12" fill="#E2E8F0">Room + Outbox + TTS</text>
+  <rect x="44" y="256" width="178" height="30" rx="8" fill="#0F172A" stroke="#475569"/>
+  <text x="133" y="275" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="11" fill="#CBD5E1">WorkManager Sync</text>
+
+  <!-- Arrow Owner -> Supabase -->
+  <line x1="238" y1="182" x2="294" y2="182" stroke="#34D399" stroke-width="2.5"/>
+  <polygon points="294,176 306,182 294,188" fill="#34D399"/>
+
+  <!-- Supabase -->
+  <rect x="308" y="64" width="236" height="236" rx="12" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+  <text x="426" y="92" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#34D399">Backend Supabase</text>
+  <rect x="324" y="110" width="204" height="42" rx="8" fill="#0F172A" stroke="#475569"/>
+  <text x="426" y="129" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="12" fill="#E2E8F0">Ingestión Autenticada</text>
+  <text x="426" y="144" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="10" fill="#94A3B8">Auth + Idempotencia</text>
+  <rect x="324" y="164" width="204" height="48" rx="8" fill="#0F172A" stroke="#10B981"/>
+  <text x="426" y="185" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="12" fill="#6EE7B7">PostgreSQL + RLS</text>
+  <text x="426" y="201" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="10" fill="#94A3B8">Aislamiento multi-negocio</text>
+  <rect x="324" y="224" width="204" height="58" rx="8" fill="#0F172A" stroke="#475569"/>
+  <text x="426" y="246" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="12" fill="#E2E8F0">Realtime (Primer plano)</text>
+  <text x="426" y="266" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="11" fill="#FBBF24">+ Cola Push (Segundo plano)</text>
+
+  <!-- Arrow Supabase -> FCM -->
+  <line x1="544" y1="242" x2="594" y2="242" stroke="#FBBF24" stroke-width="2.5"/>
+  <polygon points="594,236 606,242 594,248" fill="#FBBF24"/>
+
+  <!-- FCM -->
+  <rect x="608" y="198" width="124" height="88" rx="12" fill="#1E293B" stroke="#FBBF24" stroke-width="2"/>
+  <text x="670" y="232" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#FBBF24">FCM HTTP v1</text>
+  <text x="670" y="252" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="10" fill="#E2E8F0">Data-only</text>
+  <text x="670" y="268" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="10" fill="#94A3B8">Sin tópicos públicos</text>
+
+  <!-- Arrows -> Seller -->
+  <line x1="544" y1="128" x2="778" y2="128" stroke="#34D399" stroke-width="2" stroke-dasharray="6,4"/>
+  <polygon points="778,122 790,128 778,134" fill="#34D399"/>
+  <line x1="732" y1="242" x2="778" y2="242" stroke="#FBBF24" stroke-width="2.5"/>
+  <polygon points="778,236 790,242 778,248" fill="#FBBF24"/>
+
+  <!-- Seller -->
+  <rect x="792" y="64" width="160" height="236" rx="12" fill="#1E293B" stroke="#A78BFA" stroke-width="2"/>
+  <text x="872" y="92" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#C4B5FD">Android Vendedor</text>
+  <rect x="806" y="114" width="132" height="44" rx="8" fill="#0F172A" stroke="#475569"/>
+  <text x="872" y="133" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="11" fill="#E2E8F0">Deduplicación</text>
+  <text x="872" y="148" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="10" fill="#94A3B8">Realtime + FCM</text>
+  <rect x="806" y="172" width="132" height="50" rx="8" fill="#0F172A" stroke="#A78BFA"/>
+  <text x="872" y="194" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="11" fill="#E2E8F0">Notificación Nativa</text>
+  <text x="872" y="210" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="10" fill="#94A3B8">Privacidad bloqueada</text>
+  <rect x="806" y="236" width="132" height="44" rx="8" fill="#0F172A" stroke="#475569"/>
+  <text x="872" y="262" text-anchor="middle" font-family="Segoe UI, Roboto, sans-serif" font-size="11" fill="#6EE7B7">Voz TTS Español</text>
+</svg>
