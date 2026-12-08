@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <code>Estado: Fase 2B Experimental Completada (v0.3.0-poc003)</code> · <code>Kotlin & Jetpack Compose</code> · <code>Supabase & PostgreSQL RLS</code> · <code>FCM HTTP v1</code>
+  <code>Estado: MVP-001 & Rediseño Visual Material 3</code> · <code>Kotlin & Jetpack Compose</code> · <code>Supabase & PostgreSQL RLS</code> · <code>FCM HTTP v1</code>
 </p>
 
 ---
@@ -41,7 +41,65 @@ En bodegas, puestos de mercado y comercios con atención en mostrador:
 
 ---
 
-## 3. Arquitectura Conceptual
+## 3. Galería de Pantallas Reales (Material 3)
+
+Capturas reales tomadas directamente en dispositivos físicos **Android 16 (Propietario)** y **Android 15 (Vendedor)**, sin datos personales ni credenciales expuestas:
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/owner-home.png" alt="Inicio Propietario" width="220"/><br/>
+      <sub><strong>Inicio Propietario</strong><br/>Resumen diario, estado de captura y último cobro con voz</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/seller-alerts.png" alt="Avisos Vendedor" width="220"/><br/>
+      <sub><strong>Avisos Vendedor</strong><br/>Alertas recibidas, estado Realtime/Push/Voz e historial</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/owner-history.png" alt="Historial de Cobros" width="220"/><br/>
+      <sub><strong>Historial de Cobros</strong><br/>Registro en céntimos con filtros de sincronización</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/onboarding-welcome.png" alt="Asistente Paso 1 Bienvenida" width="220"/><br/>
+      <sub><strong>Asistente · Paso 1: Rol y Modalidad</strong><br/>Elección simple entre Propietario (local o equipo) y Vendedor</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/onboarding-background.png" alt="Asistente Paso 6 Segundo Plano" width="220"/><br/>
+      <sub><strong>Asistente · Paso 6: Segundo Plano y Batería</strong><br/>Guía adaptada por fabricante (ej. Xiaomi / HyperOS)</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 4. Cómo funciona y Guía de Configuración
+
+### Flujo operativo diario (en 4 pasos)
+1. **Recepción en el celular del dueño**: Cuando llega una notificación oficial de pago Yape, CobroSeguro valida su procedencia y extrae únicamente el importe y la hora técnica (descartando nombres de clientes y texto completo).
+2. **Anuncio local inmediato**: Si el propietario activó el altavoz, el teléfono anuncia el monto en español al instante mediante voz offline (`TextToSpeech`).
+3. **Sincronización automática**: En modalidad con equipo, el cobro se guarda localmente y se envía de forma autenticada a la nube sin intervención manual.
+4. **Alerta al vendedor**: Cada vendedor autorizado recibe la notificación visual y el anuncio por voz en su propio celular, incluso con la app cerrada y la pantalla bloqueada.
+
+### Instalación y configuración inicial (MVP-001)
+> **Estado de distribución**: CobroSeguro se encuentra actualmente en **piloto privado controlado**. La distribución pública en Google Play se habilitará en una etapa posterior tras completar las validaciones prolongadas.
+
+Al abrir la aplicación por primera vez, un **asistente guiado paso a paso** configura el teléfono sin requerir conocimientos técnicos:
+1. **Elección de rol y modalidad**: Selecciona **Soy propietario** (*Solo en este celular* o *Con vendedores remotos*) o **Soy vendedor** (solo recepción de alertas, sin necesidad de tener Yape instalado).
+2. **Privacidad y consentimiento**: Explica claramente qué información se lee (solo avisos de Yape) y qué se descarta (datos personales y códigos).
+3. **Acceso a avisos** *(solo Propietario)*: Abre directamente el ajuste de Android correspondiente e incluye ayuda visual para equipos con restricciones adicionales como Xiaomi / HyperOS.
+4. **Cuenta y negocio** *(solo modalidad remota)*: Permite iniciar sesión y vincular el celular al comercio autorizado. *(La vinculación rápida mediante código QR llegará en `MVP-002`.)*
+5. **Segundo plano y batería**: Detecta el fabricante del dispositivo y guía los ajustes recomendados (*Sin restricciones* / *Inicio automático*) para evitar cierres del sistema.
+6. **Alertas, voz y privacidad**: Configura notificaciones visuales, locución por voz, vibración y si deseas ocultar el monto en pantalla bloqueada, con botón de prueba de voz inmediata.
+7. **Comprobación final**: Muestra un resumen visual del estado de cada requisito antes de pasar a la operación diaria.
+
+---
+
+## 5. Arquitectura Conceptual
 
 <p align="center">
   <img src="assets/architecture/cobroseguro-architecture.svg" alt="Arquitectura Conceptual de CobroSeguro" width="100%"/>
@@ -87,7 +145,7 @@ Ver [Resumen Conceptual de Arquitectura](docs/architecture-overview.md) para má
 
 ---
 
-## 4. Stack Tecnológico
+## 6. Stack Tecnológico
 
 | Tecnología | Función dentro de CobroSeguro |
 | :--- | :--- |
@@ -103,34 +161,36 @@ Ver [Resumen Conceptual de Arquitectura](docs/architecture-overview.md) para má
 
 ---
 
-## 5. Resultados Experimentales Verificados (`v0.3.0-poc003`)
+## 7. Resultados Experimentales Verificados (`MVP-001`)
 
-- **Pruebas automatizadas (`80/80 PASS`)**:
-  - `43/43` pruebas unitarias Android (`testDebugUnitTest`, incluyendo Robolectric y Room).
+- **Pruebas automatizadas (`88/88 PASS`)**:
+  - `51/51` pruebas unitarias Android (`testDebugUnitTest`, incluyendo Robolectric, Room y lógica de onboarding).
   - `18/18` pruebas de Edge Functions (`node --test`).
   - `19/19` aserciones de seguridad PostgreSQL RLS (`pgTAP`).
   - `lintDebug`, `assembleDebug` y `assembleDebugAndroidTest` exitosos.
 - **Validación física en 2 dispositivos (Android 15 y Android 16)**:
-  - **6 cobros exitosos** confirmados por el propietario en la jornada final de validación.
+  - **6 cobros exitosos** confirmados por el propietario en la jornada de cierre `PoC-003C`.
   - **3 cobros autónomos** correlacionados individualmente con aplicaciones cerradas, pantallas bloqueadas, sin conexión USB y locución TTS en ambos celulares, registrando latencias de captura a PostgreSQL de **`2012 ms`**, **`1202 ms`** y **`771 ms`** (promedio aproximado: **`1.33 s`**).
   - Recepción visual y por voz comprobada con pantallas bloqueadas y deduplicación sin duplicados entre Realtime y FCM.
+  - Regresión posterior de onboarding y rediseño visual Material 3 validada directamente en dispositivos físicos.
 
 > *Nota metodológica*: Estas mediciones corresponden a pruebas experimentales controladas en dos dispositivos reales y no constituyen una garantía estadística de disponibilidad comercial. Las latencias de captura a PostgreSQL miden la persistencia en servidor, distinta de la latencia total hasta el dispositivo vendedor.
 
 ---
 
-## 6. Estado del Producto y Hoja de Ruta
+## 8. Estado del Producto y Hoja de Ruta
 
-- **Completado**: Núcleo local y validación de procedencia (`PoC-001B`), sincronización Supabase + Realtime (`PoC-002`), distribución push FCM HTTP v1 + voz configurable + estabilización autónoma (`PoC-003C`).
+- **Completado**:
+  - Núcleo local y validación de procedencia (`PoC-001B`), sincronización Supabase + Realtime (`PoC-002`), distribución push FCM HTTP v1 + voz configurable (`PoC-003C`).
+  - Asistente guiado de configuración inicial sin conocimientos técnicos y rediseño visual Material 3 (`MVP-001`).
 - **En progreso / Próximos hitos**:
-  - Asistente guiado de configuración inicial sin conocimientos técnicos (`MVP-001`).
   - Vinculación segura de vendedores mediante invitaciones QR temporales (`MVP-002`).
   - Seguridad operativa en caja y control atómico de avisos (`MVP-003`).
   - Pruebas prolongadas de jornada completa (`1 h / 8 h / 24 h`) y piloto controlado con comerciantes (`MVP-005`).
 
 ---
 
-## 7. Autoría y Propiedad Intelectual
+## 9. Autoría y Propiedad Intelectual
 
 - **Creador y titular**: **Oscar Martin Paredes Morales** — desarrollado en **Lima, Perú**.
 - **Desarrollo asistido por IA**: Construido con asistencia de agentes de inteligencia artificial bajo dirección arquitectónica, revisión de seguridad y validación física humana.
